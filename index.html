@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Systems Discord Mobile</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: "#0f1117",
+            panel: "#181b24",
+            line: "#2b3040",
+            brand: "#6c7cff",
+            voice: "#34d399"
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="min-h-screen bg-ink text-slate-100">
+  <main class="mx-auto flex min-h-screen max-w-5xl flex-col px-4 py-5">
+    <header class="flex items-center justify-between border-b border-line pb-4">
+      <div>
+        <h1 class="text-xl font-bold">Systems Discord</h1>
+        <p class="text-sm text-slate-400">Mobile WSS client through the UDP edge gateway</p>
+      </div>
+      <span id="status" class="rounded-full border border-line px-3 py-1 text-sm text-slate-300">Offline</span>
+    </header>
+
+    <section class="grid flex-1 gap-4 py-5 md:grid-cols-[220px_1fr]">
+      <aside class="rounded-lg border border-line bg-panel p-4">
+        <p class="mb-3 text-sm font-semibold text-slate-300">Channels</p>
+        <div class="grid gap-2">
+          <button class="channel rounded-md bg-slate-800 px-3 py-2 text-left" data-channel="1"># general</button>
+          <button class="channel rounded-md px-3 py-2 text-left hover:bg-slate-800" data-channel="2"># kernel-lab</button>
+          <button class="channel rounded-md px-3 py-2 text-left hover:bg-slate-800" data-channel="3"># audio-test</button>
+        </div>
+        <label class="mt-5 block text-sm text-slate-400" for="gatewayUrl">Gateway</label>
+        <input id="gatewayUrl" class="mt-2 w-full rounded-md border border-line bg-slate-950 px-3 py-2 text-sm outline-none focus:border-brand" />
+      </aside>
+
+      <section class="flex min-h-[70vh] flex-col rounded-lg border border-line bg-panel">
+        <div id="chat" class="flex-1 overflow-y-auto p-4 text-sm text-slate-300"></div>
+        <div class="border-t border-line p-4">
+          <div class="mb-3 grid grid-cols-3 gap-3">
+            <button id="connectBtn" class="rounded-md bg-brand px-4 py-2 font-semibold text-white">Connect</button>
+            <button id="muteBtn" disabled class="rounded-md border border-line px-4 py-2 font-semibold text-slate-200">Mute</button>
+            <div class="rounded-md border border-line px-3 py-2 text-center text-sm">
+              <span id="latency">-- ms</span>
+            </div>
+          </div>
+          <div class="mb-3 h-2 overflow-hidden rounded-full bg-slate-800">
+            <div id="meter" class="h-full w-0 rounded-full bg-voice transition-[width]"></div>
+          </div>
+          <div class="flex gap-2">
+            <input id="message" class="min-w-0 flex-1 rounded-md border border-line bg-slate-950 px-3 py-2 outline-none focus:border-brand" placeholder="Message channel" />
+            <button id="sendBtn" class="rounded-md border border-line px-4 py-2">Send</button>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>
